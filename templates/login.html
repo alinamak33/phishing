@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Demo Login — Training Simulation</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#f6f8fa; display:flex; align-items:center; justify-content:center; height:100vh; margin:0;}
+    .card { background:white; padding:24px; border-radius:10px; box-shadow:0 6px 18px rgba(0,0,0,0.08); width:360px; }
+    .warning { background:#fff4e5; border-left:4px solid #ff9f00; padding:10px; margin-bottom:12px; border-radius:6px; }
+    label { display:block; margin-top:10px; font-size:14px; }
+    input { width:100%; padding:8px; margin-top:6px; border-radius:6px; border:1px solid #ccd; box-sizing:border-box; }
+    button { margin-top:14px; width:100%; padding:10px; border-radius:8px; border:none; cursor:pointer; background:#0366d6; color:white; font-weight:600; }
+    .small { font-size:12px; color:#555; margin-top:8px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="warning">
+      <strong>Training simulation — do not enter real credentials.</strong>
+      <div style="font-size:13px; margin-top:6px;">This is a demonstrative exercise for awareness. Do not use actual passwords you use elsewhere.</div>
+    </div>
+
+    <h3>Acme Corp — Employee Login (Demo)</h3>
+
+    <form method="post" action="/submit" onsubmit="onSubmit();">
+      <label for="username">Username</label>
+      <input id="username" name="username" type="text" placeholder="your.username" required />
+
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" placeholder="Enter password (use dummy)" required />
+
+      <div class="small">This form will only store hashed values for analysis. No recoverable passwords are stored.</div>
+      <button type="submit">Sign In</button>
+    </form>
+
+    <div style="font-size:12px;margin-top:12px;color:#777;">
+      Demo project for educational purposes only.
+    </div>
+  </div>
+
+  <script>
+    function onSubmit() {
+      // Client-side: optionally clear real-value fields before leaving page,
+      // but server already hashes. This is extra safety for demo.
+      setTimeout(function(){
+        document.getElementById('username').value='[SIMULATION]';
+        document.getElementById('password').value='';
+      }, 10);
+    }
+  </script>
+</body>
+</html>
